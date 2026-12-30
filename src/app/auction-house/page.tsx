@@ -27,7 +27,7 @@ export default function AuctionHousePage() {
           {PARTS.map(([title, points]) => <div key={title}><h3 className="h3" style={{ marginBottom: 16 }}>{title}</h3><ul className="rules">{points.map((p) => <li key={p}>{p}</li>)}</ul></div>)}
         </div>
       </section>
-      <section className="navy"><div className="in pad two">
+      <section className="blue"><div className="in pad two">
         <h2 className="h2">When is your auction?</h2>
         <div><p style={{ marginBottom: 20 }}>Tell us the date and the number of teams. We’ll show you the real portal and give you a price.</p><a className="btn" href={demo}>Book a demo on {chatApp}</a></div>
       </div></section>

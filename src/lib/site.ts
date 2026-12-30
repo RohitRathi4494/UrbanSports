@@ -31,11 +31,12 @@ export const people: { name: string; role: string; line: string; photo: string; 
 
 export type ShopId = 'shop' | 'sportswear' | 'auction' | 'uscl';
 
-export const SHOPS: { id: ShopId; name: string; line: string; href: string; photo: string; focus: string }[] = [
-  { id: 'shop', name: 'Shop', line: 'Bats, balls, pads, gloves, helmets and bags', href: '/shop', photo: '/photos/shop.webp', focus: '50% 30%' },
-  { id: 'sportswear', name: 'Sportswear', line: 'Team jerseys, kit bags and merchandise', href: '/sportswear', photo: '/photos/sportswear.webp', focus: '40% 20%' },
-  { id: 'auction', name: 'Auction House', line: 'League websites and live player auctions', href: '/auction-house', photo: '/photos/auction.webp', focus: '50% 50%' },
-  { id: 'uscl', name: 'USCL', line: 'Our own T20 league, now in Season 2', href: '/uscl', photo: '/photos/uscl.webp', focus: '45% 30%' },
+/** tone is the colour of the shop's shutter. Its page opens in the same colour. */
+export const SHOPS: { id: ShopId; name: string; short: string; line: string; href: string; photo: string; focus: string; tone: string }[] = [
+  { id: 'shop', name: 'Shop', short: 'Shop', line: 'Bats, balls, pads, gloves, helmets and bags', href: '/shop', photo: '/photos/shop.webp', focus: '50% 30%', tone: 'blue' },
+  { id: 'sportswear', name: 'Sportswear', short: 'Sportswear', line: 'Team jerseys, kit bags and merchandise', href: '/sportswear', photo: '/photos/sportswear.webp', focus: '40% 20%', tone: 'lime' },
+  { id: 'auction', name: 'Auction House', short: 'Auction', line: 'League websites and live player auctions', href: '/auction-house', photo: '/photos/auction.webp', focus: '50% 50%', tone: 'white' },
+  { id: 'uscl', name: 'USCL', short: 'USCL', line: 'Our own T20 league, now in Season 2', href: '/uscl', photo: '/photos/uscl.webp', focus: '45% 30%', tone: 'amber' },
 ];
 export const shopIndex = (id: ShopId) => SHOPS.findIndex((s) => s.id === id);
 

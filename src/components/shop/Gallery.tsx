@@ -11,7 +11,7 @@ export default function Gallery({ images, name, category }: { images: string[]; 
       {images.length > 1 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 12 }}>
           {images.map((src, i) => (
-            <button key={src} type="button" aria-label={`Photo ${i + 1}`} aria-pressed={i === at} onClick={() => setAt(i)} style={{ width: 76, padding: 0, border: `4px solid ${i === at ? '#f2601d' : 'transparent'}`, borderRadius: 8, background: 'none' }}><Photo src={src} name="" width={160} /></button>
+            <button key={src} type="button" aria-label={`Photo ${i + 1}`} aria-pressed={i === at} onClick={() => setAt(i)} style={{ width: 76, padding: 0, border: `4px solid ${i === at ? '#0a78f5' : 'transparent'}`, borderRadius: 8, background: 'none' }}><Photo src={src} name="" width={160} /></button>
           ))}
         </div>
       )}

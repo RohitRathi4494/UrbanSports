@@ -4,7 +4,7 @@ The website for urbansportsstudio.in: one brand, four businesses.
 
 | Address | What it is |
 | --- | --- |
-| `/` | Four ways in, about us, what we do, our work, people, contact |
+| `/` | The street of four shutters, about us, what we do, our work, people, contact |
 | `/shop` | The store. Admin is at `/shop/admin` |
 | `/sportswear` | Jersey designer and quote request |
 | `/auction-house` | League websites and auctions, with a playable demo |

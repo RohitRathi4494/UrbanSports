@@ -27,7 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-IN" className={archivo.variable} data-scroll-behavior="smooth">
       <body>
         {children}
-        <Toaster position="bottom-center" toastOptions={{ duration: 3000, style: { background: '#131a3a', color: '#fff', borderRadius: '6px', fontWeight: 700 } }} />
+        <Toaster position="bottom-center" toastOptions={{ duration: 3000, style: { background: '#10131a', color: '#fff', borderRadius: '6px', fontWeight: 700 } }} />
       </body>
     </html>
   );

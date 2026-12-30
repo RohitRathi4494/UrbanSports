@@ -26,7 +26,7 @@ export default async function ShopPage() {
         <div className="between"><h2 className="h2">In the shop now</h2><Link className="plain" href="/shop/products">See everything</Link></div>
         {items.length ? <Goods items={items} /> : <p>The first products are being added. Message us for what you need.</p>}
       </div>
-      <section className="navy"><div className="in pad two">
+      <section className="lime"><div className="in pad two">
         <h2 className="h2">Looking for a particular bat?</h2>
         <div><p style={{ marginBottom: 20 }}>Tell us the brand, size and budget. We also customise gear for teams.</p>
           <a className="btn" href={messageLink('Hi Urban Sports, I am looking for: ', 'Gear enquiry')}>Ask on {chatApp}</a></div>

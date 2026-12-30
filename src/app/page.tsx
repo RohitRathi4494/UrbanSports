@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Footer from '@/components/site/Footer';
+import Gali from '@/components/site/Gali';
 import Gap from '@/components/site/Gap';
 import Header from '@/components/site/Header';
 import Page from '@/components/site/Page';
-import Panels from '@/components/site/Panels';
 import ShopLink from '@/components/site/ShopLink';
 import { chatApp, contact, formatPhone, isLive, LEAGUES, messageLink, people, SITE_URL, story } from '@/lib/site';
 
@@ -40,10 +40,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       <Header sections={sections} />
       <Page><main id="main">
-        <section className="first">
-          <div className="first-text"><h1 className="h1">Everything your team needs to play cricket</h1></div>
-          <Panels />
-        </section>
+        <Gali />
 
         <section id="about">
           <div className="in pad two">
@@ -74,7 +71,7 @@ export default function Home() {
           </article>
         </section>
 
-        <section className="navy"><div className="in pad">
+        <section className="blue"><div className="in pad">
           <div className="between"><div><h3 className="h2">Auction night, run properly</h3><p>A website for your league, online player registration, and a live auction with a login for every franchise. These 14 teams picked their squads on it.</p></div><ShopLink shop="auction" className="btn">Try a live auction</ShopLink></div>
           <ul className="crests">{CRESTS.map(([name, file]) => <li key={file}><img src={`/crests/${file}.webp`} loading="lazy" alt={name} /></li>)}</ul>
         </div></section>
@@ -90,7 +87,7 @@ export default function Home() {
         </section>
 
         {crew.length > 0 && (
-          <section id="people" className="sky"><div className="in pad">
+          <section id="people" className="lime"><div className="in pad">
             <h2 className="h2">The people you’ll talk to</h2>
             <div className="crew">
               {crew.map((p, i) => (
@@ -105,7 +102,7 @@ export default function Home() {
           </div></section>
         )}
 
-        <section id="contact" className="orange"><div className="in pad two">
+        <section id="contact" className="amber"><div className="in pad two">
           <div><h2 className="h2">Tell us what you’re playing for</h2>
             <p style={{ margin: '18px 0 26px', maxWidth: 480 }}>A new bat, a kit for the team or a league to launch. Send a message and the right person will reply.</p>
             <a className="btn" href={messageLink('Hi Urban Sports, ')}>{chatApp === 'WhatsApp' ? 'Message us on WhatsApp' : 'Email us'}</a></div>
