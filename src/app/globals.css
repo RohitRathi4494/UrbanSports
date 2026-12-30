@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* The admin keeps its own dark look. The public site is styled in gali.css. */
+/* The admin keeps its own dark look. The public site is styled in site.css. */
 :root {
   --color-bg-primary-val: #0A0A0A;
   --color-bg-surface-val: #141414;
@@ -29,8 +29,8 @@
   --color-danger: var(--color-danger-val);
   --color-success: var(--color-success-val);
   --color-warning: var(--color-warning-val);
-  --font-display: var(--font-yatra), serif;
-  --font-body: var(--font-mukta), system-ui, sans-serif;
+  --font-display: var(--font-archivo), sans-serif;
+  --font-body: var(--font-archivo), system-ui, sans-serif;
 }
 
 /* Skeleton loading animation */

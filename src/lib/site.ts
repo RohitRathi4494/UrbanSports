@@ -31,11 +31,11 @@ export const people: { name: string; role: string; line: string; photo: string; 
 
 export type ShopId = 'shop' | 'sportswear' | 'auction' | 'uscl';
 
-export const SHOPS: { id: ShopId; name: string; short: string; href: string; bg: string; ink: string }[] = [
-  { id: 'shop', name: 'Shop', short: 'Shop', href: '/shop', bg: '#f0ad26', ink: '#5c0d13' },
-  { id: 'sportswear', name: 'Sportswear', short: 'Sportswear', href: '/sportswear', bg: '#b8265a', ink: '#fff0d6' },
-  { id: 'auction', name: 'Auction House', short: 'Auction', href: '/auction-house', bg: '#a92e10', ink: '#fff0d6' },
-  { id: 'uscl', name: 'USCL', short: 'USCL', href: '/uscl', bg: '#f3e6c8', ink: '#0d4f3f' },
+export const SHOPS: { id: ShopId; name: string; line: string; href: string; photo: string; focus: string }[] = [
+  { id: 'shop', name: 'Shop', line: 'Bats, balls, pads, gloves, helmets and bags', href: '/shop', photo: '/photos/shop.webp', focus: '50% 30%' },
+  { id: 'sportswear', name: 'Sportswear', line: 'Team jerseys, kit bags and merchandise', href: '/sportswear', photo: '/photos/sportswear.webp', focus: '40% 20%' },
+  { id: 'auction', name: 'Auction House', line: 'League websites and live player auctions', href: '/auction-house', photo: '/photos/auction.webp', focus: '50% 50%' },
+  { id: 'uscl', name: 'USCL', line: 'Our own T20 league, now in Season 2', href: '/uscl', photo: '/photos/uscl.webp', focus: '45% 30%' },
 ];
 export const shopIndex = (id: ShopId) => SHOPS.findIndex((s) => s.id === id);
 

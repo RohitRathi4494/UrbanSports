@@ -62,7 +62,7 @@ export default function CheckoutForm() {
           <label className="trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
         </div>
         <div style={{ display: 'grid', gap: 20 }}>
-          <ul className="rules">{(quote?.lines ?? []).map((l) => <li key={l.product_id} style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}><span>{l.name} × {l.quantity}</span><b>{formatPrice(l.price * l.quantity)}</b></li>)}</ul>
+          <ul className="rules">{(quote?.lines ?? []).map((l) => <li key={l.product_id} style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}><span>{l.name}{"\u00a0×\u00a0"}{l.quantity}</span><b>{formatPrice(l.price * l.quantity)}</b></li>)}</ul>
           {quote && <Totals of={quote} />}
           <p>You don&apos;t pay now. We confirm stock, delivery and payment with you on {chatApp === 'WhatsApp' ? 'WhatsApp' : 'the phone'} first.</p>
           {(problem || error || quote?.problems[0]) && <p className="note" role="alert">{problem || error || quote?.problems[0]}</p>}

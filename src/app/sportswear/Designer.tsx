@@ -25,7 +25,7 @@ function Swatches({ label, value, onPick }: { label: string; value: string; onPi
 }
 
 export default function Designer() {
-  const [design, setDesign] = useState<Design>({ team: 'Falcons', base: '#f2b632', second: '#b3182d', pattern: 'Sash' });
+  const [design, setDesign] = useState<Design>({ team: 'Falcons', base: '#1b2450', second: '#f2601d', pattern: 'Fade' });
   const [front, setFront] = useState(false);
   const [name, setName] = useState('Captain');
   const [number, setNumber] = useState('10');
@@ -68,8 +68,8 @@ export default function Designer() {
         </div>
       </div>
 
-      <section style={{ marginTop: 72 }}>
-        <h2 className="h2">Now hang up the whole team</h2>
+      <section style={{ marginTop: 'clamp(60px, 8vw, 110px)' }}>
+        <h2 className="h2">Now see the whole squad</h2>
         <p style={{ margin: '12px 0 22px', maxWidth: 560 }}>One player on each line, name then number. It goes to us with your quote request.</p>
         <label className="field" style={{ maxWidth: 460 }}>Squad list<textarea rows={6} value={squad} onChange={(e) => setSquad(e.target.value)} maxLength={900} spellCheck={false} /></label>
       </section>
@@ -77,7 +77,7 @@ export default function Designer() {
         {players.map((p, i) => <li key={i}><Jersey design={design} name={p.name} number={p.number} label={`${p.name} ${p.number}`} /></li>)}
       </ul>
 
-      <section style={{ marginTop: 64, display: 'grid', gap: 22 }}>
+      <section style={{ marginTop: 'clamp(60px, 8vw, 110px)', display: 'grid', gap: 22 }}>
         <h2 className="h2">Get a price</h2>
         <div className="fields" style={{ maxWidth: 560 }}>
           <label className="field">How many jerseys<input value={count} inputMode="numeric" maxLength={5} onChange={(e) => setCount(e.target.value.replace(/\D/g, ''))} /></label>

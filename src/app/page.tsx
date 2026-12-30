@@ -1,26 +1,21 @@
 import type { ReactNode } from 'react';
-import Footer from '@/components/gali/Footer';
-import Gali from '@/components/gali/Gali';
-import Gap from '@/components/gali/Gap';
-import Header from '@/components/gali/Header';
-import { ShopLink } from '@/components/gali/Shutter';
-import { chatApp, contact, formatPhone, isLive, LEAGUES, messageLink, people, SHOPS, shopIndex, SITE_URL, story, type ShopId } from '@/lib/site';
+import Link from 'next/link';
+import Footer from '@/components/site/Footer';
+import Gap from '@/components/site/Gap';
+import Header from '@/components/site/Header';
+import Page from '@/components/site/Page';
+import Panels from '@/components/site/Panels';
+import ShopLink from '@/components/site/ShopLink';
+import { chatApp, contact, formatPhone, isLive, LEAGUES, messageLink, people, SITE_URL, story } from '@/lib/site';
 
-const OFFER: { shop: ShopId; title: string; points: string[]; cta: string; image: string; alt: string; at: string; btn: string; btnInk: string }[] = [
-  { shop: 'shop', title: 'Cricket gear', points: ['Bats, balls, pads, gloves and helmets', 'Kit bags for players and teams', 'Gear customised for your side'], cta: 'Open the Shop', image: '/gali/shop.webp', alt: 'Bats, balls, stumps and a kit bag in the shop', at: '50% 100%', btn: '#5c0d13', btnInk: '#fff0d6' },
-  { shop: 'sportswear', title: 'Sportswear', points: ['Jerseys with your names and numbers', 'Personalised kit bags', 'Merchandise for whole leagues'], cta: 'Design a jersey', image: '/gali/sportswear.webp', alt: 'Team jerseys hanging on a rail', at: '50% 35%', btn: '#fff0d6', btnInk: '#5c0a2c' },
-  { shop: 'auction', title: 'League websites and auctions', points: ['A website for your league', 'Online player registration', 'Live auction with a login for every franchise'], cta: 'Try a live auction', image: '/gali/auction.webp', alt: 'Auction screen showing a live bid', at: '50% 40%', btn: '#ffd654', btnInk: '#3a0c10' },
-  { shop: 'uscl', title: 'Our own league, USCL', points: ['T20 cricket at Champions Den, Bandhwari', '14 franchises, now in Season 2', 'Places for sponsors and partners'], cta: 'Step into USCL', image: '/gali/uscl.webp', alt: 'The USCL trophy under pennants', at: '50% 45%', btn: '#0d5c48', btnInk: '#fff0d6' },
+const GEAR = [
+  ['Bats', 'bats', 'bat'], ['Pads', 'pads', 'pads'], ['Gloves', 'gloves', 'gloves'], ['Helmets', 'helmet', 'helmet'], ['Kit bags', 'kit-bag', 'bag'], ['Balls', 'ball', 'ball'],
 ];
-
-const draftPeople: typeof people = [
-  { name: 'Name', role: 'Runs the Shop', line: 'One line about them', photo: '', shop: 'shop' },
-  { name: 'Name', role: 'Runs Sportswear', line: 'One line about them', photo: '', shop: 'sportswear' },
-  { name: 'Name', role: 'Runs the Auction House', line: 'One line about them', photo: '', shop: 'auction' },
-  { name: 'Name', role: 'Runs USCL', line: 'One line about them', photo: '', shop: 'uscl' },
+export const CRESTS: [string, string][] = [
+  ['Bengal Tigers', 'bt'], ['Chennai Thalaiva', 'ct'], ['Delhi Devil', 'ddd'], ['Doon Druks', 'dd'], ['Dubai Vipers', 'dv'], ['Gurugram Spartans', 'gs'], ['Haryana Bulls', 'hb'],
+  ['J&K Brocode', 'jk'], ['Japani Tsunami', 'jt'], ['Lucknow Lagers', 'll'], ['Mirzapur Officer Choice', 'moc'], ['Punjab Royals', 'pr'], ['Royal Challengers Gurgaon', 'rcg'], ['Texas Gladiatorz', 'tg'],
 ];
-
-const paint = (shop: ShopId) => SHOPS[shopIndex(shop)];
+const draftPeople: typeof people = ['the Shop', 'Sportswear', 'the Auction House', 'USCL'].map((r) => ({ name: 'Name', role: `Runs ${r}`, line: 'One line about them', photo: '', shop: 'shop' }));
 
 export default function Home() {
   const crew = people.length ? people : isLive ? [] : draftPeople;
@@ -44,61 +39,65 @@ export default function Home() {
     <div className="site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       <Header sections={sections} />
-      <main id="main">
-        <Gali />
+      <Page><main id="main">
+        <section className="first">
+          <div className="first-text"><h1 className="h1">Everything your team needs to play cricket</h1></div>
+          <Panels />
+        </section>
 
-        <section id="about" style={{ background: 'var(--teal)' }}>
-          <div className="in" style={{ paddingBlock: '56px 36px' }}><h2 className="h2">About us</h2></div>
-          <img className="wall" src="/gali/wall.webp" loading="lazy" width={2000} height={860} alt="A teal wall at night with Urban Sports painted on it, chalk stumps, a kit bag and a bat" />
+        <section id="about">
           <div className="in pad two">
+            <h2 className="h2">We run a league ourselves, so we know what yours needs</h2>
             <div className="prose">
-              <p className="y h3">We run a cricket league ourselves, so we know what yours needs.</p>
               <p>Urban Sports Studio is a cricket business in Gurugram. We sell gear, make sportswear for teams, build league websites and run live player auctions.</p>
               <p>We use all of it in our own league. USCL is in its second season with 14 franchises, and every squad was picked at an auction on our portal.</p>
               {story.map((p) => <p key={p}>{p}</p>)}
               <Gap show={!story.length}>your story: the year you started, who started it, and why</Gap>
             </div>
-            <img src="/gali/champions.webp" loading="lazy" width={698} height={496} alt="Winning team in Urban Sports jerseys lifting the trophy" style={{ maxWidth: 560, width: '100%', height: 'auto', borderRadius: 6 }} />
           </div>
+          <div className="grow"><img src="/photos/champions-1200.webp" srcSet="/photos/champions-1200.webp 1200w, /photos/champions-2400.webp 2400w" sizes="100vw" width={2400} height={1347} loading="lazy" alt="The winning team in Urban Sports jerseys, lifting the league trophy" /></div>
         </section>
 
-        <section id="offer">
-          <div className="in" style={{ paddingBlock: '72px 40px', display: 'flex', flexWrap: 'wrap', gap: '12px 64px', alignItems: 'baseline', justifyContent: 'space-between' }}>
-            <h2 className="h2">What we do</h2>
-            <p style={{ maxWidth: 400 }}>One player, one team or a whole league. Take one thing or all four.</p>
-          </div>
-          {OFFER.map((o) => (
-            <article key={o.shop} className="row" style={{ background: paint(o.shop).bg, color: paint(o.shop).ink, '--paint': paint(o.shop).bg } as React.CSSProperties}>
-              <div className="cover"><img src={o.image} loading="lazy" alt={o.alt} style={{ objectPosition: o.at }} /></div>
-              <div className="row-text">
-                <h3 className="h3" style={{ fontSize: 'clamp(38px, 4.6vw, 60px)' }}>{o.title}</h3>
-                <ul className="rules" style={{ maxWidth: 460 }}>{o.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                <ShopLink shop={o.shop} className="btn" style={{ background: o.btn, color: o.btnInk }}>{o.cta}</ShopLink>
-              </div>
-            </article>
-          ))}
+        <section id="offer" className="in pad">
+          <h2 className="h2">One player, one team or a whole league</h2>
+
+          <article className="offer">
+            <div><h3 className="h3">Sportswear with your names on it</h3>
+              <p>Jerseys with names and numbers, personalised kit bags, and merchandise for whole leagues. Design one now and send it to us for a price.</p>
+              <ShopLink shop="sportswear" className="btn">Design a jersey</ShopLink></div>
+            <img src="/photos/team-jerseys.webp" width={690} height={546} loading="lazy" alt="Three players holding up yellow and green jerseys with their names and numbers" />
+          </article>
+
+          <article className="gear">
+            <div className="between"><div><h3 className="h3">Gear from the brands you play with</h3><p>We customise it for your side too.</p></div><ShopLink shop="shop" className="btn">Open the shop</ShopLink></div>
+            <ul>{GEAR.map(([name, file, q]) => <li key={name}><Link href={`/shop/products?q=${q}`}><img src={`/photos/${file}.webp`} loading="lazy" alt="" /><b>{name}</b></Link></li>)}</ul>
+          </article>
         </section>
 
-        <section id="work"><div className="in pad">
-          <h2 className="h2" style={{ marginBottom: 36 }}>Three leagues, 39 franchises</h2>
-          <div className="works">
-            {LEAGUES.map((l) => (
-              <a key={l.name} href={l.href}><img src={l.image} loading="lazy" width={1264} height={790} alt="" /><h3 className="h3" style={{ fontSize: 30 }}>{l.name}</h3><p>{l.note}</p></a>
-            ))}
-          </div>
+        <section className="navy"><div className="in pad">
+          <div className="between"><div><h3 className="h2">Auction night, run properly</h3><p>A website for your league, online player registration, and a live auction with a login for every franchise. These 14 teams picked their squads on it.</p></div><ShopLink shop="auction" className="btn">Try a live auction</ShopLink></div>
+          <ul className="crests">{CRESTS.map(([name, file]) => <li key={file}><img src={`/crests/${file}.webp`} loading="lazy" alt={name} /></li>)}</ul>
         </div></section>
 
+        <section className="ground">
+          <img src="/photos/ground.webp" loading="lazy" alt="Champions Den cricket ground under floodlights, with the league crest on the outfield" />
+          <div className="in"><h3 className="h2">Our own league, USCL</h3><p>T20 cricket at Champions Den, Bandhwari. Fourteen franchises, now in Season 2, with places for sponsors and partners.</p><ShopLink shop="uscl" className="btn">Go to the USCL website</ShopLink></div>
+        </section>
+
+        <section id="work" className="in pad">
+          <h2 className="h2">Three leagues, 39 franchises</h2>
+          <div className="works">{LEAGUES.map((l) => <a key={l.name} href={l.href}><img src={l.image} loading="lazy" width={1264} height={790} alt="" /><h3 className="h4">{l.name}</h3><p>{l.note}</p></a>)}</div>
+        </section>
+
         {crew.length > 0 && (
-          <section id="people" style={{ background: 'var(--paper)', color: 'var(--green)' }}><div className="in pad">
-            <h2 className="h2" style={{ marginBottom: 36 }}>The people behind the shutters</h2>
+          <section id="people" className="sky"><div className="in pad">
+            <h2 className="h2">The people you’ll talk to</h2>
             <div className="crew">
               {crew.map((p, i) => (
                 <article key={i}>
-                  {p.photo
-                    ? <img className="face" src={p.photo} loading="lazy" alt={p.name} />
-                    : <div className="face" style={{ background: p.shop === 'uscl' ? '#0d5c48' : paint(p.shop).bg, color: p.shop === 'uscl' ? '#fff0d6' : paint(p.shop).ink }}>{draft && 'Photo'}</div>}
-                  <h3 className="h3" style={{ fontSize: 32 }}>{draft ? <span className="gap">{p.name}</span> : p.name}</h3>
-                  <p style={{ fontWeight: 700 }}>{p.role}</p>
+                  {p.photo ? <img className="face" src={p.photo} loading="lazy" alt={p.name} /> : <div className="face">{draft && 'Photo'}</div>}
+                  <h3 className="h4">{draft ? <span className="gap">{p.name}</span> : p.name}</h3>
+                  <p><b>{p.role}</b></p>
                   <p>{draft ? <span className="gap">{p.line}</span> : p.line}</p>
                 </article>
               ))}
@@ -106,20 +105,13 @@ export default function Home() {
           </div></section>
         )}
 
-        <section id="contact" style={{ background: 'var(--mustard)', color: 'var(--maroon)' }}>
-          <div className="in pad" style={{ display: 'flex', flexWrap: 'wrap', gap: '36px 72px', alignItems: 'flex-end', justifyContent: 'space-between' }}>
-            <div style={{ flex: '1 1 460px', minWidth: 0 }}>
-              <h2 className="h2">Tell us what you&apos;re playing for</h2>
-              <p style={{ margin: '18px 0 26px', maxWidth: 480 }}>A new bat, a kit for the team or a league to launch. Send a message and the right person will reply.</p>
-              <a className="btn" href={messageLink('Hi Urban Sports, ')} style={{ background: 'var(--maroon)', color: 'var(--cream)' }}>{chatApp === 'WhatsApp' ? 'Message us on WhatsApp' : 'Email us'}</a>
-            </div>
-            <address style={{ flex: '0 1 340px', fontStyle: 'normal', display: 'grid', justifyItems: 'start' }}>
-              {contactLines}
-              <Gap show={missing.length > 0}>{missing.join(', ')}</Gap>
-            </address>
-          </div>
-        </section>
-      </main>
+        <section id="contact" className="orange"><div className="in pad two">
+          <div><h2 className="h2">Tell us what you’re playing for</h2>
+            <p style={{ margin: '18px 0 26px', maxWidth: 480 }}>A new bat, a kit for the team or a league to launch. Send a message and the right person will reply.</p>
+            <a className="btn" href={messageLink('Hi Urban Sports, ')}>{chatApp === 'WhatsApp' ? 'Message us on WhatsApp' : 'Email us'}</a></div>
+          <address>{contactLines}<Gap show={missing.length > 0}>{missing.join(', ')}</Gap></address>
+        </div></section>
+      </main></Page>
       <Footer />
     </div>
   );

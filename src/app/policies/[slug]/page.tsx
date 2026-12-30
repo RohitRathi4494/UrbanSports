@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Footer from '@/components/gali/Footer';
-import Gap from '@/components/gali/Gap';
-import Header from '@/components/gali/Header';
+import Footer from '@/components/site/Footer';
+import Gap from '@/components/site/Gap';
+import Header from '@/components/site/Header';
 import { getDelivery } from '@/lib/catalog';
 import { policies } from '@/lib/policies';
 import { business, chatApp, contact, messageLink } from '@/lib/site';
@@ -24,7 +24,7 @@ export default async function PolicyPage({ params }: Props) {
   return (
     <div className="site">
       <Header />
-      <main id="main" className="room" style={{ '--bg': 'var(--paper)', '--ink': 'var(--green)' } as React.CSSProperties}>
+      <main id="main">
         <div className="in pad prose" style={{ maxWidth: 780 }}>
           <h1 className="h2">{policy.title}</h1>
           <Gap show={slug === 'help' && !business.grievanceOfficer}>grievance officer’s name</Gap>

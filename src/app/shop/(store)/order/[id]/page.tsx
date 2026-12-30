@@ -30,7 +30,7 @@ export default async function OrderPage({ params }: PageProps<'/shop/order/[id]'
       <div className="split" style={{ marginTop: 48 }}>
         <div>
           <h2 className="h3" style={{ marginBottom: 14 }}>Order {o.order_number}</h2>
-          <ul className="rules">{items.map((i) => <li key={i.product_id} style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}><span>{i.name} × {i.quantity}</span><b>{formatPrice(i.price * i.quantity)}</b></li>)}</ul>
+          <ul className="rules">{items.map((i) => <li key={i.product_id} style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}><span>{i.name}{"\u00a0×\u00a0"}{i.quantity}</span><b>{formatPrice(i.price * i.quantity)}</b></li>)}</ul>
           <div style={{ marginTop: 14 }}><Totals of={{ subtotal: Number(o.subtotal), delivery: Number(o.delivery_charge), discount: Number(o.discount), total: Number(o.total), promo: String(o.promo_code ?? '') }} /></div>
         </div>
         <div>

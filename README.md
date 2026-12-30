@@ -1,10 +1,10 @@
 # Urban Sports Studio
 
-The website for urbansportsstudio.in: a night lane with four shops.
+The website for urbansportsstudio.in: one brand, four businesses.
 
 | Address | What it is |
 | --- | --- |
-| `/` | The gali, about us, what we do, our work, people, contact |
+| `/` | Four ways in, about us, what we do, our work, people, contact |
 | `/shop` | The store. Admin is at `/shop/admin` |
 | `/sportswear` | Jersey designer and quote request |
 | `/auction-house` | League websites and auctions, with a playable demo |
@@ -23,6 +23,10 @@ Without `TURSO_DATABASE_URL` it makes a sample shop in `data/`, which is never c
 
 - Contact details, team, story, legal name: `src/lib/site.ts`. Empty values are marked on preview links and hidden on the live site.
 - Policies: `src/lib/policies.ts`. These are drafts to check before launch.
+
+## Change the photos
+
+Replace the file in `public/photos` and keep its name. `shop`, `sportswear`, `auction` and `uscl` are the big ones: portrait, at least 1600 x 2000 pixels.
 
 ## Rules worth keeping
 

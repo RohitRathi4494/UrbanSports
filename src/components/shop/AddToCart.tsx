@@ -24,7 +24,7 @@ export default function AddToCart({ item, stock, full }: { item: Omit<CartItem, 
   const put = (quantity: number) => {
     if (has + quantity > stock) { toast.error(has ? `You already have ${has} in your cart. Only ${stock} left.` : `Only ${stock} left.`); return; }
     add(item, quantity);
-    toast((t) => <span>In your cart. <Link href="/shop/cart" onClick={() => toast.dismiss(t.id)} style={{ textDecoration: 'underline', color: '#ffd654' }}>Open cart</Link></span>);
+    toast((t) => <span>In your cart. <Link href="/shop/cart" onClick={() => toast.dismiss(t.id)} style={{ textDecoration: 'underline', color: '#ff8a4f' }}>Open cart</Link></span>);
   };
   if (!full) return <button type="button" className="btn small" onClick={() => put(1)} aria-label={`Add ${item.name} to cart`}>Add to cart</button>;
   return (
