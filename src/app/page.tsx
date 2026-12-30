@@ -23,7 +23,7 @@ export default function Home() {
   const sections: [string, string][] = [['about', 'About us'], ['offer', 'What we do'], ['work', 'Our work'], ...(crew.length ? [['people', 'Our people'] as [string, string]] : []), ['contact', 'Contact']];
   const missing = [!contact.whatsapp && 'WhatsApp number', !contact.instagram && 'Instagram', !contact.address && 'address'].filter(Boolean);
   const schema = {
-    '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: 'Urban Sports Studio', url: SITE_URL, image: `${SITE_URL}/opengraph-image.jpg`,
+    '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: 'Urban Sports Studio', url: SITE_URL, image: `${SITE_URL}/opengraph-image.jpg`, logo: `${SITE_URL}/logo.webp`,
     email: contact.email, ...(contact.whatsapp && { telephone: `+${contact.whatsapp}` }),
     address: { '@type': 'PostalAddress', ...(contact.address && { streetAddress: contact.address }), addressLocality: 'Gurugram', addressRegion: 'Haryana', addressCountry: 'IN' },
     ...(contact.instagram && { sameAs: [`https://www.instagram.com/${contact.instagram}`] }),

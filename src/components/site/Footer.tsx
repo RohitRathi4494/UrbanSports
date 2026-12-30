@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { business, contact, SHOPS, type ShopId } from '@/lib/site';
 import Gap from './Gap';
-import Logo from './Logo';
 import ShopLink from './ShopLink';
 
 export function NextDoor({ inside }: { inside: ShopId }) {
@@ -21,7 +20,7 @@ export default function Footer() {
   return (
     <footer className="foot"><div className="in" style={{ paddingBlock: 48, display: 'flex', flexWrap: 'wrap', gap: '14px 48px', justifyContent: 'space-between' }}>
       <div>
-        <Logo />
+        <img className="foot-logo" src="/logo.webp" width={465} height={365} alt="Urban Sports" loading="lazy" />
         <p style={{ paddingBlock: 8 }}>{business.legalName || 'Urban Sports Studio'}, {contact.city}<Gap show={!business.legalName}>legal business name</Gap></p>
         {business.gstin && <p>GSTIN {business.gstin}</p>}
       </div>

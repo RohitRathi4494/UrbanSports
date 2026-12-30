@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useReducer, useRef } from 'react';
-import { SHIELD } from '@/components/site/Logo';
+import { SHIELD, SHIELD_BOX } from '@/components/site/Logo';
 
 const TEAMS = ['You', 'Haryana Bulls', 'Punjab Royals', 'Bengal Tigers'];
 const CREST = ['', 'hb', 'pr', 'bt'];
-const Crest = ({ team }: { team: number }) => (team ? <img src={`/crests/${CREST[team]}.webp`} alt="" /> : <svg viewBox="0 0 692 806" aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d={SHIELD} /></svg>);
+const Crest = ({ team }: { team: number }) => (team ? <img src={`/crests/${CREST[team]}.webp`} alt="" /> : <svg viewBox={SHIELD_BOX} aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d={SHIELD} /></svg>);
 const PURSE = 100000, STEP = 5000, SQUAD = 3;
 const LOTS = [
   { name: 'Opening batter', category: 'Category A+', base: 15000, worth: [0, 34000, 45000, 28000] },

@@ -47,7 +47,7 @@ export default function Jersey({ design, name = '', number = '', front, label }:
       <path fill={design.base} d="M7 160c13 10 33 16 49 16l2-9c-17-1-35-7-48-15zM293 160c-13 10-33 16-49 16l-2-9c17-1 35-7 48-15z" />
       <g textAnchor="middle" fontFamily="var(--font-archivo)" style={{ fontStretch: '88%' }}>
         {front
-          ? <><path transform="translate(136 78) scale(.041)" fill={ink} fillRule="evenodd" d={SHIELD} /><text x="150" y="146" fontSize={fit(team, 30, 128)} {...print}>{team}</text><text x="150" y="196" fontSize="44" {...print}>{number}</text></>
+          ? <><path transform="translate(136 74) scale(0.0246)" fill={ink} fillRule="evenodd" d={SHIELD} /><text x="150" y="146" fontSize={fit(team, 30, 128)} {...print}>{team}</text><text x="150" y="196" fontSize="44" {...print}>{number}</text></>
           : <><text x="150" y="84" fontSize={fit(who, 24, 124)} {...print}>{who}</text><text x="150" y="196" fontSize={number.length > 2 ? 84 : 116} {...print} style={{ fontStretch: '75%' }}>{number}</text></>}
       </g>
       <g clipPath={`url(#${id}a)`}>
