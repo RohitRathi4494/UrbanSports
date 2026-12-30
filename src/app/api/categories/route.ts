@@ -1,9 +1,13 @@
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import getDb from '@/lib/db';
+import { requireAdmin } from '@/lib/admin-session';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
   try {
     const db = getDb();
     const categories = await db.prepare(`
@@ -22,11 +26,13 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const db = getDb();
     const body = await request.json();
-    const { v4: uuid } = require('uuid');
-    const id = uuid();
+    const id = randomUUID();
 
     await db.prepare(`
       INSERT INTO categories (id, name, slug, description, image_url, display_order, is_active)

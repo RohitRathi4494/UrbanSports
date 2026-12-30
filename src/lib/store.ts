@@ -1,77 +1,41 @@
 'use client';
 
+import { useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { CartItem, Product } from './utils';
 
-interface CartStore {
+/** What the cart remembers. Prices here are only for display: the server prices every order again. */
+export interface CartItem { product_id: string; slug: string; name: string; image: string; category: string; price: number; quantity: number }
+
+interface Cart {
   items: CartItem[];
-  addItem: (product: Product, quantity?: number) => void;
-  removeItem: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
-  clearCart: () => void;
-  getTotal: () => number;
-  getSubtotal: () => number;
-  getItemCount: () => number;
+  promo: string;
+  add: (item: Omit<CartItem, 'quantity'>, quantity?: number) => void;
+  setQuantity: (id: string, quantity: number) => void;
+  setPromo: (code: string) => void;
+  clear: () => void;
 }
 
-export const useCartStore = create<CartStore>()(
+export const useCart = create<Cart>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       items: [],
-
-      addItem: (product: Product, quantity = 1) => {
-        set((state) => {
-          const existingItem = state.items.find(item => item.product.id === product.id);
-          if (existingItem) {
-            return {
-              items: state.items.map(item =>
-                item.product.id === product.id
-                  ? { ...item, quantity: item.quantity + quantity }
-                  : item
-              ),
-            };
-          }
-          return { items: [...state.items, { product, quantity }] };
-        });
-      },
-
-      removeItem: (productId: string) => {
-        set((state) => ({
-          items: state.items.filter(item => item.product.id !== productId),
-        }));
-      },
-
-      updateQuantity: (productId: string, quantity: number) => {
-        if (quantity <= 0) {
-          get().removeItem(productId);
-          return;
-        }
-        set((state) => ({
-          items: state.items.map(item =>
-            item.product.id === productId
-              ? { ...item, quantity }
-              : item
-          ),
-        }));
-      },
-
-      clearCart: () => set({ items: [] }),
-
-      getSubtotal: () => {
-        return get().items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-      },
-
-      getTotal: () => {
-        return get().getSubtotal();
-      },
-
-      getItemCount: () => {
-        return get().items.reduce((sum, item) => sum + item.quantity, 0);
-      },
+      promo: '',
+      add: (item, quantity = 1) => set((s) => ({
+        items: s.items.some((i) => i.product_id === item.product_id)
+          ? s.items.map((i) => (i.product_id === item.product_id ? { ...item, quantity: i.quantity + quantity } : i))
+          : [...s.items, { ...item, quantity }],
+      })),
+      setQuantity: (id, quantity) => set((s) => ({
+        items: quantity < 1 ? s.items.filter((i) => i.product_id !== id) : s.items.map((i) => (i.product_id === id ? { ...i, quantity } : i)),
+      })),
+      setPromo: (promo) => set({ promo }),
+      clear: () => set({ items: [], promo: '' }),
     }),
-    {
-      name: 'urban-sports-cart',
-    }
-  )
+    { name: 'us-cart', version: 1 },
+  ),
 );
+
+const never = () => () => {};
+/** False while the page is still the server's version, which cannot know the saved cart. */
+export const useReady = () => useSyncExternalStore(never, () => true, () => false);

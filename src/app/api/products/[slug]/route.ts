@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import getDb from '@/lib/db';
+import { requireAdmin } from '@/lib/admin-session';
+import { checkProduct } from '@/lib/check-product';
 
 export const dynamic = 'force-dynamic';
 
@@ -7,6 +9,8 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
   try {
     const db = getDb();
     const { slug } = await params;
@@ -40,7 +44,7 @@ export async function GET(
       LEFT JOIN categories c ON p.category_id = c.id
       WHERE p.category_id = ? AND p.id != ? AND p.status = 'active'
       LIMIT 4
-    `).all(product.category_id, product.id) as Record<string, unknown>[];
+    `).all(String(product.category_id ?? ''), String(product.id)) as Record<string, unknown>[];
 
     const relatedParsed = related.map((p) => ({
       ...p,
@@ -64,10 +68,15 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const db = getDb();
     const { slug } = await params;
     const body = await request.json();
+    const wrong = checkProduct(body);
+    if (wrong) return NextResponse.json({ error: wrong }, { status: 400 });
 
     // Find product by slug or id
     const existing = await db.prepare('SELECT id FROM products WHERE slug = ? OR id = ?').get(slug, slug) as { id: string } | undefined;
@@ -107,6 +116,9 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const db = getDb();
     const { slug } = await params;

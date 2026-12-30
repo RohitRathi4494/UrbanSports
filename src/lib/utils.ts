@@ -1,5 +1,5 @@
 export function formatPrice(price: number): string {
-  return '₹' + price.toLocaleString('en-IN');
+  return '₹' + price.toLocaleString('en-IN', { maximumFractionDigits: 2 });
 }
 
 export function calculateDiscount(mrp: number, price: number): number {
@@ -13,26 +13,7 @@ export function generateSlug(name: string): string {
     .replace(/[^a-z0-9\s-]/g, '')
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
-    .trim();
-}
-
-export function generateOrderNumber(): string {
-  const year = new Date().getFullYear();
-  const rand = Math.floor(1000 + Math.random() * 9000);
-  return `US-${year}-${rand}`;
-}
-
-export function cn(...classes: (string | undefined | false | null)[]): string {
-  return classes.filter(Boolean).join(' ');
-}
-
-export function getWhatsAppLink(phone: string, message: string): string {
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-}
-
-export function truncate(text: string, length: number): string {
-  if (text.length <= length) return text;
-  return text.slice(0, length) + '...';
+    .replace(/^-|-$/g, '');
 }
 
 export interface Product {
@@ -112,35 +93,6 @@ export interface OrderItem {
   image: string;
 }
 
-export interface CartItem {
-  product: Product;
-  quantity: number;
-}
-
-export interface Testimonial {
-  id: string;
-  customer_name: string;
-  city: string;
-  rating: number;
-  review: string;
-  photo_url?: string;
-  is_active: boolean;
-  display_order: number;
-  created_at: string;
-}
-
-export interface Banner {
-  id: string;
-  headline: string;
-  subtext: string;
-  cta_label: string;
-  cta_link: string;
-  bg_image_url?: string;
-  bg_color: string;
-  is_active: boolean;
-  display_order: number;
-}
-
 export interface PromoCode {
   id: string;
   code: string;
@@ -151,18 +103,4 @@ export interface PromoCode {
   usage_limit: number;
   usage_count: number;
   is_active: boolean;
-}
-
-export interface Settings {
-  store_name: string;
-  whatsapp_number: string;
-  store_email: string;
-  delivery_free_above: string;
-  delivery_charge: string;
-  gst_number: string;
-  instagram_url: string;
-  youtube_url: string;
-  facebook_url: string;
-  footer_text: string;
-  [key: string]: string;
 }

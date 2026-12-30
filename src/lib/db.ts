@@ -1,49 +1,67 @@
-import { createClient, Client } from '@libsql/client';
+import { createClient, type Client, type InValue, type Transaction } from '@libsql/client';
+import { mkdirSync } from 'node:fs';
+import { randomUUID as uuid } from 'node:crypto';
 
-let client: Client;
-let initialized = false;
+let client: Client | undefined;
+let ready: Promise<void> | undefined;
 
-interface Statement {
-  get: (...args: any[]) => Promise<any>;
-  all: (...args: any[]) => Promise<any[]>;
-  run: (...args: any[]) => Promise<{ lastInsertRowid: string | bigint | undefined, changes: number }>;
+type Arg = InValue | undefined;
+const clean = (args: Arg[]): InValue[] => args.map((a) => (a === undefined ? null : a));
+
+function connect(): Client {
+  if (client) return client;
+  const url = process.env.TURSO_DATABASE_URL;
+  if (!url && process.env.VERCEL) {
+    throw new Error('TURSO_DATABASE_URL is not set for this deployment');
+  }
+  if (!url) mkdirSync('./data', { recursive: true });
+  client = createClient({ url: url || 'file:./data/urban-sports.db', authToken: process.env.TURSO_AUTH_TOKEN });
+  // Only the local file database is created and seeded here. Turso is seeded with seed.js.
+  ready = url ? Promise.resolve() : initializeDatabase(client);
+  return client;
+}
+
+async function run(sql: string, args: Arg[]) {
+  const c = connect();
+  await ready;
+  return c.execute({ sql, args: clean(args) });
+}
+
+/** Runs every statement in one transaction. If one throws, none of them is kept. */
+export async function transaction<T>(work: (tx: Transaction) => Promise<T>): Promise<T> {
+  const c = connect();
+  await ready;
+  const tx = await c.transaction('write');
+  try {
+    const out = await work(tx);
+    await tx.commit();
+    return out;
+  } finally {
+    tx.close();
+  }
 }
 
 export default function getDb() {
-  if (!client) {
-    const url = process.env.TURSO_DATABASE_URL || 'file:./data/urban-sports.db';
-    const authToken = process.env.TURSO_AUTH_TOKEN;
-    client = createClient({ url, authToken });
-    
-    if (!initialized && url.startsWith('file:')) {
-       initialized = true;
-       initializeDatabase(getDb()).catch(console.error);
-    }
-  }
-
   return {
-    prepare: (sql: string): Statement => ({
-      get: async (...args: any[]) => {
-        const res = await client.execute({ sql, args });
-        return res.rows[0];
-      },
-      all: async (...args: any[]) => {
-        const res = await client.execute({ sql, args });
-        return res.rows;
-      },
-      run: async (...args: any[]) => {
-        const res = await client.execute({ sql, args });
-        return { lastInsertRowid: res.lastInsertRowid?.toString(), changes: res.rowsAffected };
-      }
+    prepare: (sql: string) => ({
+      get: async (...args: Arg[]) => (await run(sql, args)).rows[0] as unknown,
+      all: async (...args: Arg[]) => (await run(sql, args)).rows as unknown[],
+      run: async (...args: Arg[]) => ({ changes: (await run(sql, args)).rowsAffected }),
     }),
-    exec: async (sql: string) => {
-      await client.executeMultiple(sql);
-    }
   };
 }
 
-async function initializeDatabase(db: any) {
-  await db.exec(`
+/* Setup helpers: talk to the client directly, because run() waits for setup to finish. */
+const direct = (c: Client) => ({
+  prepare: (sql: string) => ({
+    get: async (...args: Arg[]) => (await c.execute({ sql, args: clean(args) })).rows[0] as unknown,
+    run: async (...args: Arg[]) => { await c.execute({ sql, args: clean(args) }); },
+  }),
+});
+
+async function initializeDatabase(c: Client): Promise<void> {
+  const db = direct(c);
+  await c.executeMultiple(`
     CREATE TABLE IF NOT EXISTS categories (
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
@@ -165,9 +183,7 @@ async function initializeDatabase(db: any) {
   }
 }
 
-async function seedDatabase(db: any) {
-  const { v4: uuid } = require('uuid');
-
+async function seedDatabase(db: ReturnType<typeof direct>) {
   // Seed Categories
   const categories = [
     { name: 'Cricket Bats', slug: 'cricket-bats', description: 'Premium English Willow, Kashmir Willow, and Tennis cricket bats from top brands. Find your perfect bat for every format of the game.', display_order: 1 },
@@ -204,7 +220,7 @@ async function seedDatabase(db: any) {
       specifications: JSON.stringify({ Material: 'English Willow', Weight: '1.15 - 1.25 kg', 'Handle Type': 'Sarawak Cane', 'Sweet Spot': 'Mid-Low', 'Bat Size': 'Short Handle (SH)', Brand: 'SG' }),
       price: 8999,
       mrp: 12999,
-      images: JSON.stringify(['/images/products/sg-bat-1.jpg', '/images/products/sg-bat-2.jpg']),
+      images: '[]',
       stock: 15,
       is_featured: 1,
       is_new_arrival: 1,
@@ -223,7 +239,7 @@ async function seedDatabase(db: any) {
       specifications: JSON.stringify({ Material: 'English Willow', Weight: '1.18 - 1.28 kg', 'Handle Type': 'Premium Cane', 'Sweet Spot': 'Mid', 'Bat Size': 'Short Handle (SH)', Brand: 'Kookaburra' }),
       price: 14999,
       mrp: 21999,
-      images: JSON.stringify(['/images/products/kb-bat-1.jpg']),
+      images: '[]',
       stock: 8,
       is_featured: 1,
       is_new_arrival: 0,
@@ -242,7 +258,7 @@ async function seedDatabase(db: any) {
       specifications: JSON.stringify({ Material: 'Kashmir Willow', Weight: '1.1 - 1.2 kg', 'Handle Type': 'Cane', 'Sweet Spot': 'Mid', 'Bat Size': 'Short Handle (SH)', Brand: 'SS' }),
       price: 2499,
       mrp: 3999,
-      images: JSON.stringify(['/images/products/ss-bat-1.jpg']),
+      images: '[]',
       stock: 25,
       is_featured: 0,
       is_new_arrival: 1,
@@ -261,7 +277,7 @@ async function seedDatabase(db: any) {
       specifications: JSON.stringify({ Material: 'Leather', Color: 'Red', Weight: '156g', Construction: '4-piece hand-stitched', Brand: 'SG', 'Suitable For': 'Club / League matches' }),
       price: 699,
       mrp: 999,
-      images: JSON.stringify(['/images/products/sg-ball-1.jpg']),
+      images: '[]',
       stock: 50,
       is_featured: 1,
       is_new_arrival: 0,
@@ -280,7 +296,7 @@ async function seedDatabase(db: any) {
       specifications: JSON.stringify({ Material: 'PU + HD Foam', Weight: '680g per pad', Size: "Men's", Strapping: 'Buckle + Velcro', Brand: 'GM', 'Suitable For': 'Right Hand / Left Hand' }),
       price: 2799,
       mrp: 3999,
-      images: JSON.stringify(['/images/products/gm-pads-1.jpg']),
+      images: '[]',
       stock: 18,
       is_featured: 1,
       is_new_arrival: 1,
@@ -299,7 +315,7 @@ async function seedDatabase(db: any) {
       specifications: JSON.stringify({ Material: 'ABS Shell + Titanium Grille', Weight: '750g', Certification: 'ICC/BSI Compliant', Ventilation: 'Air Flow Technology', Brand: 'Shrey', Sizes: 'S / M / L / XL' }),
       price: 5999,
       mrp: 8499,
-      images: JSON.stringify(['/images/products/shrey-helmet-1.jpg']),
+      images: '[]',
       stock: 12,
       is_featured: 1,
       is_new_arrival: 1,
@@ -318,7 +334,7 @@ async function seedDatabase(db: any) {
       specifications: JSON.stringify({ Material: 'Synthetic + Mesh', Sole: 'Rubber Studs', Cushioning: 'EVA Midsole', Brand: 'Puma', Sizes: 'UK 6 - UK 12', Color: 'White/Green' }),
       price: 3499,
       mrp: 4999,
-      images: JSON.stringify(['/images/products/puma-shoes-1.jpg']),
+      images: '[]',
       stock: 20,
       is_featured: 0,
       is_new_arrival: 1,
@@ -337,7 +353,7 @@ async function seedDatabase(db: any) {
       specifications: JSON.stringify({ Material: '1680D Polyester', Dimensions: '86 x 35 x 35 cm', Weight: '3.2 kg', Wheels: 'Yes', Brand: 'SS', Color: 'Black/Blue' }),
       price: 3299,
       mrp: 4999,
-      images: JSON.stringify(['/images/products/ss-bag-1.jpg']),
+      images: '[]',
       stock: 14,
       is_featured: 0,
       is_new_arrival: 0,
@@ -360,29 +376,6 @@ async function seedDatabase(db: any) {
     );
   }
 
-  // Seed Testimonials
-  const testimonials = [
-    { customer_name: 'Arjun Mehta', city: 'Delhi', rating: 5, review: 'Absolutely top-notch quality! Ordered the SG Sierra 350 and it arrived in perfect condition. The bat has an amazing ping and is well-balanced. Urban Sports is my go-to store now. Highly recommended!', display_order: 1 },
-    { customer_name: 'Priya Sharma', city: 'Mumbai', rating: 5, review: 'Bought cricket gear for my son\'s school team. The prices are very competitive and the quality is authentic. Customer support on WhatsApp was super helpful. Delivery was quick to Mumbai!', display_order: 2 },
-    { customer_name: 'Vikram Rathore', city: 'Jaipur', rating: 4, review: 'Great collection of cricket equipment. I ordered shoes and batting gloves. Everything is genuine and well-packed. Only giving 4 stars because delivery took an extra day, but otherwise excellent!', display_order: 3 },
-    { customer_name: 'Ananya Iyer', city: 'Bangalore', rating: 5, review: 'As a coach, I regularly order in bulk from Urban Sports. They always deliver genuine products at great prices. The promo codes are a nice bonus. Will continue to recommend them!', display_order: 4 },
-    { customer_name: 'Rohit Kapoor', city: 'Gurugram', rating: 5, review: 'Walked into their store in Gurugram and the collection is insane. Staff really knows their cricket. Picked up a Kookaburra bat and Shrey helmet — both are excellent quality. 10/10!', display_order: 5 },
-  ];
-
-  const insertTestimonial = db.prepare(
-    'INSERT INTO testimonials (id, customer_name, city, rating, review, display_order) VALUES (?, ?, ?, ?, ?, ?)'
-  );
-  for (const t of testimonials) {
-    await insertTestimonial.run(uuid(), t.customer_name, t.city, t.rating, t.review, t.display_order);
-  }
-
-  // Seed Banners
-  const insertBanner = db.prepare(
-    'INSERT INTO banners (id, headline, subtext, cta_label, cta_link, bg_color, is_active, display_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-  );
-  await insertBanner.run(uuid(), 'SEASON SALE: Up to 40% OFF', 'On all English Willow bats — Limited time offer!', 'Shop Bats Now', '/category/cricket-bats', '#C8F53A', 1, 1);
-  await insertBanner.run(uuid(), 'FREE DELIVERY ABOVE ₹999', 'Shop your favorite cricket gear with free shipping across India', 'Shop Now', '/products', '#0A0A0A', 1, 2);
-
   // Seed Promo Codes
   const insertPromo = db.prepare(
     'INSERT INTO promo_codes (id, code, discount_type, discount_value, min_order_value, expiry_date, usage_limit, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
@@ -394,13 +387,13 @@ async function seedDatabase(db: any) {
   // Seed Settings
   const insertSetting = db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)');
   await insertSetting.run('store_name', 'Urban Sports');
-  await insertSetting.run('whatsapp_number', '919999999999');
-  await insertSetting.run('store_email', 'admin@urbansports.in');
+  await insertSetting.run('whatsapp_number', '');
+  await insertSetting.run('store_email', '');
   await insertSetting.run('delivery_free_above', '999');
   await insertSetting.run('delivery_charge', '79');
-  await insertSetting.run('gst_number', 'XXXXXXXXXXXXXXX');
-  await insertSetting.run('instagram_url', 'https://instagram.com/urbansports');
-  await insertSetting.run('youtube_url', 'https://youtube.com/@urbansports');
-  await insertSetting.run('facebook_url', 'https://facebook.com/urbansports');
-  await insertSetting.run('footer_text', '© 2026 Urban Sports. All rights reserved. Play Bold. Live Urban.');
+  await insertSetting.run('gst_number', '');
+  await insertSetting.run('instagram_url', '');
+  await insertSetting.run('youtube_url', '');
+  await insertSetting.run('facebook_url', '');
+  await insertSetting.run('footer_text', '');
 }

@@ -1,60 +1,35 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import { Toaster } from "react-hot-toast";
-import ClientProviders from "@/components/ClientProviders";
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import { Toaster } from 'react-hot-toast';
+import { ShutterProvider } from '@/components/gali/Shutter';
+import { isLive, SITE_URL } from '@/lib/site';
+import './globals.css';
+import './gali.css';
+
+const yatra = localFont({ src: '../fonts/yatra-one.woff2', weight: '400', variable: '--font-yatra', display: 'swap' });
+const mukta = localFont({
+  src: [{ path: '../fonts/mukta-500.woff2', weight: '500' }, { path: '../fonts/mukta-700.woff2', weight: '700' }],
+  variable: '--font-mukta', display: 'swap',
+});
+
+const description = 'Cricket gear, team sportswear, league websites and live player auctions. From Urban Sports Studio, the Gurugram team behind the Urban Sports Champions League.';
 
 export const metadata: Metadata = {
-  title: {
-    default: "Urban Sports Studio — Premium Cricket Equipment Store | Play Bold. Live Urban.",
-    template: "%s | Urban Sports Studio",
-  },
-  description: "India's premium online cricket equipment store. Authentic products from top brands like SG, SS, Kookaburra, and GM. Fast delivery across India.",
-  keywords: [
-    "cricket equipment",
-    "buy cricket bat online",
-    "english willow bats",
-    "cricket helmets",
-    "cricket gear india",
-    "urban sports studio",
-    "premium cricket store"
-  ],
-  openGraph: {
-    title: "Urban Sports Studio — Premium Cricket Equipment Store",
-    description: "India's premium online cricket equipment store. Authentic products, fast delivery, WhatsApp support.",
-    url: "https://urbansports.in",
-    siteName: "Urban Sports Studio",
-    locale: "en_IN",
-    type: "website",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'Urban Sports Studio, Gurugram: everything cricket', template: '%s | Urban Sports Studio' },
+  description,
+  openGraph: { title: 'Everything cricket. One gali.', description, siteName: 'Urban Sports Studio', locale: 'en_IN', type: 'website' },
+  twitter: { card: 'summary_large_image' },
+  robots: isLive ? undefined : { index: false, follow: false },
 };
+export const viewport: Viewport = { themeColor: '#16184b' };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet" />
-      </head>
-      <body className="min-h-full flex flex-col bg-bg-primary text-text-primary font-body" suppressHydrationWarning>
-        <Toaster
-          position="bottom-right"
-          toastOptions={{
-            duration: 3000,
-            style: {
-              background: '#1A1A1A',
-              color: '#fff',
-              border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: '12px',
-              fontSize: '14px',
-            },
-          }}
-        />
-        <ClientProviders>{children}</ClientProviders>
+    <html lang="en-IN" className={`${yatra.variable} ${mukta.variable}`} data-scroll-behavior="smooth">
+      <body>
+        <ShutterProvider>{children}</ShutterProvider>
+        <Toaster position="bottom-center" toastOptions={{ duration: 3000, style: { background: '#0c0e30', color: '#fff0d6', borderRadius: '6px', fontWeight: 700 } }} />
       </body>
     </html>
   );

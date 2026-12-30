@@ -1,9 +1,14 @@
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import getDb from '@/lib/db';
+import { requireAdmin } from '@/lib/admin-session';
+import { checkProduct } from '@/lib/check-product';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
   try {
     const db = getDb();
     const url = new URL(request.url);
@@ -21,7 +26,7 @@ export async function GET(request: NextRequest) {
     const limit = parseInt(url.searchParams.get('limit') || '20');
     const offset = (page - 1) * limit;
 
-    let where = "WHERE p.status = 'active'";
+    let where = 'WHERE 1 = 1';
     const params: (string | number)[] = [];
 
     if (category) {
@@ -94,7 +99,7 @@ export async function GET(request: NextRequest) {
     }));
 
     // Get brands for filtering
-    const brands = await db.prepare("SELECT DISTINCT brand FROM products WHERE status = 'active' AND brand IS NOT NULL ORDER BY brand").all() as { brand: string }[];
+    const brands = await db.prepare("SELECT DISTINCT brand FROM products WHERE brand IS NOT NULL ORDER BY brand").all() as { brand: string }[];
 
     return NextResponse.json({
       products: parsed,
@@ -111,11 +116,15 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const db = getDb();
     const body = await request.json();
-    const { v4: uuid } = require('uuid');
-    const id = uuid();
+    const wrong = checkProduct(body);
+    if (wrong) return NextResponse.json({ error: wrong }, { status: 400 });
+    const id = randomUUID();
 
     await db.prepare(`
       INSERT INTO products (id, name, slug, category_id, brand, sku, description, features, specifications, price, mrp, images, variants, stock, low_stock_threshold, status, is_featured, is_new_arrival, tags, meta_title, meta_description, display_order)
