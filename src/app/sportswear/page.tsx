@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'Team jerseys and sportswear', descri
 export default function SportswearPage() {
   return (
     <Room shop="sportswear">
-      <ShopHero shop="sportswear" alt="Two players celebrating in navy and orange Urban Sports jerseys" title="Kit your team will want to wear">
+      <ShopHero shop="sportswear" alt="A smiling player in a navy and orange Urban Sports jersey" title="Kit your team will want to wear">
         <p>Jerseys, personalised kit bags and merchandise for teams and leagues.<Gap>smallest order, starting price and delivery time</Gap></p>
         <a className="btn" href="#design">Design a jersey</a>
       </ShopHero>

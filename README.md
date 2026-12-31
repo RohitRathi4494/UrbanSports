@@ -4,7 +4,7 @@ The website for urbansportsstudio.in: one brand, four businesses.
 
 | Address | What it is |
 | --- | --- |
-| `/` | The street of four shutters, about us, what we do, our work, people, contact |
+| `/` | Four colour blocks, about us, what we do, our work, people, contact |
 | `/shop` | The store. Admin is at `/shop/admin` |
 | `/sportswear` | Jersey designer and quote request |
 | `/auction-house` | League websites and auctions, with a playable demo |
@@ -26,7 +26,7 @@ Without `TURSO_DATABASE_URL` it makes a sample shop in `data/`, which is never c
 
 ## Change the photos
 
-Replace the file in `public/photos` and keep its name. `shop`, `sportswear`, `auction` and `uscl` are the big ones: portrait, at least 1600 x 2000 pixels.
+Replace the file in `public/photos` and keep its name. The four big pictures are in `public/cutouts`: see-through backgrounds, about 900 pixels wide. If the size changes, update `size` in `src/lib/site.ts`.
 
 ## Rules worth keeping
 

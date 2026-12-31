@@ -15,7 +15,7 @@ export default async function ShopPage() {
   const stocked = categories.filter((c) => c.count > 0);
   return (
     <>
-      <ShopHero shop="shop" alt="Five cricket bats laid side by side: SS, Ton and Somi" title="Gear for your next match">
+      <ShopHero shop="shop" alt="Cricket bats, a kit bag, batting gloves, a helmet and a ball" title="Gear for your next match">
         <p>Bats, balls, pads, gloves, helmets and bags. Free delivery on orders of {formatPrice(delivery.freeAbove)} or more.</p>
         <Search />
       </ShopHero>

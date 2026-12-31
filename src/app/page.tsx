@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import Blocks from '@/components/site/Blocks';
 import Footer from '@/components/site/Footer';
-import Gali from '@/components/site/Gali';
 import Gap from '@/components/site/Gap';
 import Header from '@/components/site/Header';
 import Page from '@/components/site/Page';
@@ -40,7 +40,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       <Header sections={sections} />
       <Page><main id="main">
-        <Gali />
+        <Blocks />
 
         <section id="about">
           <div className="in pad two">

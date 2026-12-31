@@ -9,7 +9,7 @@ export function NextDoor({ inside }: { inside: ShopId }) {
       <h2 className="h2">Also from Urban Sports</h2>
       <div className="next-links">
         {SHOPS.filter((s) => s.id !== inside).map((s) => (
-          <ShopLink key={s.id} shop={s.id}><img src={s.photo} alt="" loading="lazy" style={{ objectPosition: s.focus }} /><b>{s.name}</b><span>{s.line}</span></ShopLink>
+          <ShopLink key={s.id} shop={s.id}><span className={`tile ${s.tone}`}><img src={`/cutouts/${s.id}.webp`} width={s.size[0]} height={s.size[1]} alt="" loading="lazy" /></span><b>{s.name}</b><span>{s.line}</span></ShopLink>
         ))}
       </div>
     </div></nav>
