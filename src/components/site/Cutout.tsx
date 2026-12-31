@@ -6,7 +6,7 @@ export function Cutout({ shop, alt }: { shop: ShopId; alt: string }) {
   const { size } = SHOPS[shopIndex(shop)];
   return (
     <ViewTransition name={`cutout-${shop}`} share="cutout" default="none">
-      <img className="cutout" src={`/cutouts/${shop}.webp`} width={size[0]} height={size[1]} alt={alt} fetchPriority="high" draggable={false} />
+      <img className="cutout" src={`/cutouts/${shop}.webp`} width={size[0]} height={size[1]} alt={alt} draggable={false} />
     </ViewTransition>
   );
 }

@@ -18,7 +18,7 @@ export function NextDoor({ inside }: { inside: ShopId }) {
 
 export default function Footer() {
   return (
-    <footer className="foot"><div className="in" style={{ paddingBlock: 48, display: 'flex', flexWrap: 'wrap', gap: '14px 48px', justifyContent: 'space-between' }}>
+    <footer className="foot"><p className="giant" aria-hidden="true">Urban Sports</p><div className="in" style={{ paddingBlock: 48, display: 'flex', flexWrap: 'wrap', gap: '14px 48px', justifyContent: 'space-between' }}>
       <div>
         <img className="foot-logo" src="/logo.webp" width={465} height={365} alt="Urban Sports" loading="lazy" />
         <p style={{ paddingBlock: 8 }}>{business.legalName || 'Urban Sports Studio'}, {contact.city}<Gap show={!business.legalName}>legal business name</Gap></p>
