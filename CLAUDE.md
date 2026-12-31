@@ -19,7 +19,7 @@ The brand website for urbansportsstudio.in, with four businesses: Shop (cricket 
 - Tried and dropped: the cricket "gali" street, the shutters, and the four plain colour blocks. Don't bring them back.
 - Phone first. Check 360, 390, 430, 820, 1366 and 1920 px wide, with no sideways scroll.
 - Home page order: winning team photo, about and numbers, four cards, Champions Den, partners and league websites, people, questions, contact.
-- Partners are the league logos (USCL, BPCCL, LPL, Champions Den), never the 14 team crests. The crests are only used inside the demo auction.
+- Partners are the league logos (USCL, BPCCL, LPL, Champions Den), never the 14 team crests. They sit on black because the Champions Den logo is white. The crests are only used inside the demo auction.
 - Real photos only. No AI pictures of players, products or the team.
 - Plain, short wording. Say only what is true: as of 1 January 2027 only USCL has held its auction on our portal, while BPCCL and LPL have had theirs built.
 
@@ -36,7 +36,6 @@ Before pushing: `npx tsc --noEmit`, `npx eslint src`, `npm run build`, then look
 
 ## Still needed from Rohit
 
-- [ ] Champions Den ground logo ("Champions Den, The Cricket Ground"), if that is the one he wants. The older league crest is standing in: `public/leagues/champions-den.webp`
 - [ ] People: names, photos, roles
 - [ ] The story: year started, who started it, why
 - [ ] Instagram, address, legal business name, GSTIN, grievance officer

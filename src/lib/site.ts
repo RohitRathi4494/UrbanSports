@@ -51,7 +51,7 @@ export const PARTNERS: { name: string; logo: string; size: [number, number]; hre
   { name: 'USCL', logo: '/leagues/uscl.webp', size: [462, 520], href: '/uscl' },
   { name: 'BPCCL', logo: '/leagues/bpccl.webp', size: [473, 488], href: 'https://www.bpccl.in' },
   { name: 'LPL', logo: '/leagues/lpl.webp', size: [478, 520], href: 'https://www.livesportpremierleague.in' },
-  { name: 'Champions Den', logo: '/leagues/champions-den.webp', size: [386, 520], href: '/uscl' },
+  { name: 'Champions Den', logo: '/leagues/champions-den.webp', size: [900, 231], href: '/uscl' },
 ];
 
 /** A link that opens a chat with the message typed in, or an email until a WhatsApp number is set. */

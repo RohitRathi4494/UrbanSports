@@ -85,11 +85,14 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="work" className="white"><div className="in pad">
+        <section id="work" className="black"><div className="in pad">
           <h2 className="h2">Our partners</h2>
           <ul className="partners">{PARTNERS.map((p) => <li key={p.name}><a href={p.href}><img src={p.logo} width={p.size[0]} height={p.size[1]} loading="lazy" alt="" /><b>{p.name}</b></a></li>)}</ul>
-          <h3 className="h3">What we built for them</h3>
-          <div className="works">{LEAGUES.map((l) => <a key={l.name} href={l.href}><img src={l.image} loading="lazy" width={1264} height={790} alt="" /><h4 className="h4">{l.name}</h4><p>{l.note}</p></a>)}</div>
+        </div></section>
+
+        <section className="white"><div className="in pad">
+          <h2 className="h2">What we built for them</h2>
+          <div className="works">{LEAGUES.map((l) => <a key={l.name} href={l.href}><img src={l.image} loading="lazy" width={1264} height={790} alt="" /><h3 className="h4">{l.name}</h3><p>{l.note}</p></a>)}</div>
         </div></section>
 
         {crew.length > 0 && (
