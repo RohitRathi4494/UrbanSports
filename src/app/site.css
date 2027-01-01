@@ -22,7 +22,7 @@ b { font-weight: 700; }
 .black { background: #000; color: var(--white); --line: rgba(255, 255, 255, .3); }
 .lime { background: var(--lime); --btn: #000; --btn-ink: var(--white); --line: rgba(0, 0, 0, .25); }
 /* Backdrops for the four businesses: a card on the home page, the top of the page inside */
-.grey { background: #dcdcda; } .screen { background: #24106b url('/photos/auction-screen.webp') center / cover; }
+.grey { background: #dcdcda; } .screen { background: linear-gradient(100deg, rgba(20, 5, 70, .78) 25%, rgba(20, 5, 70, .2)), #24106b url('/photos/auction-screen.webp') center / cover; }
 .night { background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .1)), url('/photos/ground.webp') 62% 50% / cover; }
 .on-grey, .on-lime { color: var(--ink); --btn: #000; --btn-ink: var(--white); } .on-screen, .on-night { color: var(--white); }
 .white { background: var(--white); }

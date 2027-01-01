@@ -48,7 +48,7 @@ export const LEAGUES = [
 
 /** League logos on the home page. Files are in public/leagues. */
 export const PARTNERS: { name: string; logo: string; size: [number, number]; href: string }[] = [
-  { name: 'USCL', logo: '/leagues/uscl.webp', size: [462, 520], href: '/uscl' },
+  { name: 'USCL', logo: '/leagues/uscl.webp', size: [467, 560], href: '/uscl' },
   { name: 'BPCCL', logo: '/leagues/bpccl.webp', size: [473, 488], href: 'https://www.bpccl.in' },
   { name: 'LPL', logo: '/leagues/lpl.webp', size: [478, 520], href: 'https://www.livesportpremierleague.in' },
   { name: 'Champions Den', logo: '/leagues/champions-den.webp', size: [900, 231], href: '/uscl' },
